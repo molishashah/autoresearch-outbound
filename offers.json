@@ -1,0 +1,17 @@
+{
+  "week": "2026-01-05",
+  "offers": [
+    {
+      "type": "blog_post",
+      "url": "https://www.example.com/blog/why-your-team-is-slow",
+      "one_liner": "A contrarian take on why engineering teams slow down as they grow.",
+      "context": "Argues that process, not headcount, is the bottleneck. Good for VP Eng audiences feeling delivery pressure."
+    },
+    {
+      "type": "guide",
+      "url": "https://www.example.com/guides/scaling-code-review",
+      "one_liner": "A practical guide to keeping code review fast past 50 engineers.",
+      "context": "Tactical content — checklists and metrics. Good for hands-on engineering leaders."
+    }
+  ]
+}

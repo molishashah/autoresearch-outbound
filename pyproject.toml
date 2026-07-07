@@ -1,0 +1,11 @@
+[project]
+name = "autoresearch-outbound"
+version = "0.1.0"
+description = "Autonomous outbound copy optimization. Optimized for positive reply rate."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "anthropic>=0.40",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]

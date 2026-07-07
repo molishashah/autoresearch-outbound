@@ -1,0 +1,54 @@
+# autoresearch-outbound configuration
+# Optimized for: composite_score (0.6 × click_rate + 0.4 × reply_rate)
+
+platform: instantly
+
+data_source:
+  instantly_api: true   # API key loaded from .env
+  posthog_api: true     # Click tracking via UTM tags
+
+# Reference campaigns (existing, for learning patterns — NOT modified by the system).
+# Replace with your own Instantly campaign IDs and the utm_campaign values they send.
+reference_campaigns:
+  - id: "00000000-0000-0000-0000-000000000001"
+    name: "[TOFU] Example Theme A"
+    utm_campaign: "example_theme_a_tofu"
+  - id: "00000000-0000-0000-0000-000000000002"
+    name: "[MOFU] Example Theme A"
+    utm_campaign: "example_theme_a_mofu"
+  - id: "00000000-0000-0000-0000-000000000003"
+    name: "[BOFU] Example Theme A"
+    utm_campaign: "example_theme_a_bofu"
+
+# Active campaigns (created by the system each week)
+active_campaigns: []
+
+constraints:
+  subject_max_chars: 100
+  body_max_sentences: 5      # short, punchy emails
+  num_variants_per_step: 3   # A/B/C test per step
+  num_steps: 4               # steps per campaign sequence
+  campaigns_per_batch: 2     # two campaigns per batch of leads
+
+metrics:
+  primary: composite_score     # 0.6 × click_rate + 0.4 × reply_rate
+  click_weight: 0.6
+  reply_weight: 0.4
+
+thresholds:
+  winner: 0.20        # >= 20% improvement in composite_score
+  loser: -0.20        # >= 20% decline
+  min_sends: 50       # minimum sends before scoring a variant
+
+cycle:
+  frequency: weekly             # weekly cycle
+  review_gate: true             # require human approval before deploying
+  lookback_days: 7              # PostHog click data lookback
+
+# UTM structure
+utm:
+  source: instantly
+  medium: email
+  campaign_prefix: outbound     # prefix for auto-generated utm_campaign values
+  # utm_campaign: auto-generated as {prefix}_{theme}_{week}_exp{N}
+  # utm_content: stepX_varY (auto-generated per variant)
